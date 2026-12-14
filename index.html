@@ -28,10 +28,10 @@ a{color:inherit}
 .fr{font-style:italic}
 
 /* header */
-body>header{background:#0a2430;color:#f3f6f7;position:relative;overflow:hidden;display:flex;flex-direction:column}
+body>header{background:linear-gradient(#0a2430 40%,#1b5a6c);color:#f3f6f7;position:relative;overflow:hidden;display:flex;flex-direction:column}
 body>header svg{display:block;width:100%;height:clamp(120px,30vw,240px);order:2;margin-top:-30px}
 .ht{position:relative;z-index:1;padding-top:clamp(22px,5vw,48px)}
-header h1{font-size:clamp(34px,8vw,56px);font-weight:600;letter-spacing:-.01em;color:#fff}
+header h1{font-size:clamp(30px,8.5vw,56px);max-width:62%;font-weight:600;letter-spacing:-.01em;color:#fff}
 header p{margin:.5em 0 0;max-width:34em;font-size:15px;color:#cfe0e6}
 
 /* tabs */
@@ -50,9 +50,9 @@ html.js section.tab.on{display:block}
 html.js .jsonly{display:block}
 
 /* who's who */
-.tools{position:sticky;top:56px;z-index:5;background:var(--bg);padding:8px 0 10px;margin-bottom:6px}
+.tools{padding:4px 0 6px;margin-bottom:6px}
 .tools input{width:100%;font:inherit;font-size:16px;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
-.filters{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-top:8px}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .filters::-webkit-scrollbar{display:none}
 .filters button{flex:none;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
 .filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -60,7 +60,7 @@ html.js .jsonly{display:block}
 .group>h3{display:flex;align-items:center;gap:10px;font-size:22px;margin-bottom:10px}
 .group>h3::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--gc)}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:10px;align-items:start}
-.card{scroll-margin-top:200px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.card{scroll-margin-top:72px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .card>summary{list-style:none;display:flex;gap:12px;align-items:center;padding:12px 14px;min-height:64px;cursor:pointer}
 .card>summary::-webkit-details-marker{display:none}
 .card>summary::after{content:"+";margin-left:auto;font-size:22px;color:var(--mute);flex:none}
@@ -100,7 +100,7 @@ html.js .jsonly{display:block}
 .fbox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
 .fbox h3{font-size:20px;margin-bottom:10px;color:var(--gc)}
 .tree{display:flex;flex-direction:column;align-items:center;gap:0}
-.cpl{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center}
+.cpl{display:flex;flex-direction:column;align-items:center;gap:4px}
 .lk{font-size:13px;font-weight:700;color:var(--mute);padding:0 2px}
 .down{width:2px;height:18px;background:var(--mute);margin:2px 0}
 .kids{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
@@ -110,7 +110,9 @@ html.js .jsonly{display:block}
 .bl{font-size:13px;color:var(--mute);font-weight:600;margin-bottom:6px;text-align:center}
 .secret{border-style:dotted}
 .rels{list-style:none;padding:0;margin:0}
-.rels li{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 0;border-bottom:1px solid var(--line)}
+.rels li{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:10px 0;border-bottom:1px solid var(--line)}
+.pair{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.meta{font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .rels li:last-child{border-bottom:0}
 .st{font-size:13px;font-weight:700;border-radius:6px;padding:2px 8px}
 .st.ok{background:color-mix(in srgb,var(--g-allies) 18%,transparent);color:var(--g-allies)}
@@ -163,9 +165,6 @@ html.js .jsonly{display:block}
 .fb{margin-top:12px;font-weight:600;min-height:1.5em}
 .next{margin-top:10px;background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
 
-footer{padding:28px 0 48px;color:var(--mute);font-size:15px}
-footer h2{font-size:22px;color:var(--ink);margin-bottom:8px}
-footer p{max-width:44em}
 code{font-size:14px;overflow-wrap:anywhere}
 </style>
 </head>
@@ -177,8 +176,7 @@ code{font-size:14px;overflow-wrap:anywhere}
 <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a2430"/><stop offset="1" stop-color="#1b5a6c"/></linearGradient>
 <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#123f4d"/><stop offset="1" stop-color="#06202a"/></linearGradient>
 </defs>
-<rect width="400" height="200" fill="url(#sky)"/>
-<circle cx="120" cy="112" r="13" fill="#f4ead0"/>
+<circle cx="352" cy="104" r="12" fill="#f4ead0"/>
 
 <path d="M0 150 Q60 140 120 148 T260 146 T400 150 V200 H0Z" fill="#2a6b7c" opacity=".35"/>
 <path d="M196 150 Q205 118 232 112 L300 110 Q326 116 334 150Z" fill="#3b4a50"/>
@@ -199,7 +197,7 @@ code{font-size:14px;overflow-wrap:anywhere}
 <path d="M60 176 l20 -3 l4 3 z" fill="#0b1e25"/><path d="M71 173 v-16 l9 13z" fill="#cfd8da"/>
 </svg>
 <div class="ht"><div class="wrap">
-<h1>Le Comte de Monte-Cristo</h1>
+<h1>Le Comte de Monte&#8209;Cristo</h1>
 </div></div>
 </header>
 
@@ -234,7 +232,7 @@ code{font-size:14px;overflow-wrap:anywhere}
 <section id="family" class="tab"><div class="wrap">
 <h2>Family map</h2>
 <p class="lead">Each family on its own, then the engagements, the hidden links and the four men who betrayed Dantès. Tap a name to open the card.</p>
-<div id="r-family"><p class="key">A line down means parent to child. A dotted box is a secret child.</p><div class="fam"><div class="fbox" style="--gc:var(--g-morcerf)"><h3>Morcerf</h3><div class="tree"><div class="cpl"><a class="node" href="#c-fernand" data-c="fernand" style="--gc:var(--g-morcerf)">Fernand Mondego</a><span class="lk">cousins, then married</span><a class="node" href="#c-mercedes" data-c="mercedes" style="--gc:var(--g-morcerf)">Mercédès</a></div><div class="down" aria-hidden="true"></div><div class="kids"><a class="node" href="#c-albert" data-c="albert" style="--gc:var(--g-morcerf)">Albert de Morcerf</a></div></div></div><div class="fbox" style="--gc:var(--g-danglars)"><h3>Danglars</h3><div class="tree"><div class="cpl"><a class="node" href="#c-danglars" data-c="danglars" style="--gc:var(--g-danglars)">Danglars</a><span class="lk">married</span><a class="node" href="#c-mmedanglars" data-c="mmedanglars" style="--gc:var(--g-danglars)">Mme Danglars</a></div><div class="down" aria-hidden="true"></div><div class="kids"><a class="node" href="#c-eugenie" data-c="eugenie" style="--gc:var(--g-danglars)">Eugénie Danglars</a></div></div></div><div class="fbox" style="--gc:var(--g-villefort)"><h3>Villefort</h3><div class="tree"><a class="node" href="#c-noirtier" data-c="noirtier" style="--gc:var(--g-villefort)">Noirtier</a><div class="down" aria-hidden="true"></div><a class="node" href="#c-villefort" data-c="villefort" style="--gc:var(--g-villefort)">Gérard de Villefort</a><div class="branch"><div class="bl">First marriage</div><div class="down" aria-hidden="true"></div><div class="kids"><a class="node" href="#c-valentine" data-c="valentine" style="--gc:var(--g-villefort)">Valentine de Villefort</a></div></div><div class="branch"><div class="bl">Second marriage, with</div><a class="node" href="#c-heloise" data-c="heloise" style="--gc:var(--g-villefort)">Héloïse de Villefort</a><div class="down" aria-hidden="true"></div><div class="kids"><a class="node" href="#c-edouard" data-c="edouard" style="--gc:var(--g-villefort)">Édouard de Villefort</a></div></div><div class="branch"><div class="bl">Secret affair, before her marriage, with</div><a class="node" href="#c-mmedanglars" data-c="mmedanglars" style="--gc:var(--g-danglars)">Mme Danglars</a><div class="down" aria-hidden="true"></div><div class="kids"><a class="node secret" href="#c-benedetto" data-c="benedetto" style="--gc:var(--g-villefort)">Benedetto</a></div><div class="bl" style="margin-top:6px">buried at birth, saved by Bertuccio</div></div></div></div><div class="fbox" style="--gc:var(--g-allies)"><h3>Morrel</h3><div class="tree"><a class="node" href="#c-morrel" data-c="morrel" style="--gc:var(--g-allies)">M. Morrel</a><div class="down" aria-hidden="true"></div><div class="kids"><a class="node" href="#c-julie" data-c="julie" style="--gc:var(--g-allies)">Julie Morrel</a><a class="node" href="#c-maximilien" data-c="maximilien" style="--gc:var(--g-allies)">Maximilien Morrel</a></div></div></div><div class="fbox" style="--gc:var(--ink)"><h3>Engagements, planned and broken</h3><ul class="rels"><li><a class="node" href="#c-dantes" data-c="dantes" style="--gc:var(--g-dantes)">Edmond Dantès</a><span class="lk">+</span><a class="node" href="#c-mercedes" data-c="mercedes" style="--gc:var(--g-morcerf)">Mercédès</a><span class="mute" style="font-size:14px">Engaged in 1815:</span><span class="st no">Broken by his arrest</span></li><li><a class="node" href="#c-albert" data-c="albert" style="--gc:var(--g-morcerf)">Albert de Morcerf</a><span class="lk">+</span><a class="node" href="#c-eugenie" data-c="eugenie" style="--gc:var(--g-danglars)">Eugénie Danglars</a><span class="mute" style="font-size:14px">Planned match:</span><span class="st no">Dropped</span></li><li><a class="node" href="#c-eugenie" data-c="eugenie" style="--gc:var(--g-danglars)">Eugénie Danglars</a><span class="lk">+</span><a class="node" href="#c-benedetto" data-c="benedetto" style="--gc:var(--g-villefort)">Benedetto</a><span class="mute" style="font-size:14px">Marriage contract:</span><span class="st no">Collapses (ch. 45)</span></li><li><a class="node" href="#c-valentine" data-c="valentine" style="--gc:var(--g-villefort)">Valentine de Villefort</a><span class="lk">+</span><a class="node" href="#c-franz" data-c="franz" style="--gc:var(--g-villefort)">Franz d&#39;Épinay</a><span class="mute" style="font-size:14px">Engaged:</span><span class="st no">Broken (ch. 34)</span></li><li><a class="node" href="#c-valentine" data-c="valentine" style="--gc:var(--g-villefort)">Valentine de Villefort</a><span class="lk">+</span><a class="node" href="#c-maximilien" data-c="maximilien" style="--gc:var(--g-allies)">Maximilien Morrel</a><span class="mute" style="font-size:14px">Secret love:</span><span class="st ok">Happens (ch. 53)</span></li></ul></div><div class="fbox" style="--gc:var(--ink)"><h3>Other links</h3><ul class="rels"><li><a class="node" href="#c-bertuccio" data-c="bertuccio" style="--gc:var(--g-allies)">Bertuccio</a><span class="lk">rescued and raised</span><a class="node" href="#c-benedetto" data-c="benedetto" style="--gc:var(--g-villefort)">Benedetto</a></li><li><a class="node" href="#c-caderousse" data-c="caderousse" style="--gc:var(--g-coward)">Gaspard Caderousse</a><span class="lk">fellow prisoners, then blackmail, then murder</span><a class="node" href="#c-benedetto" data-c="benedetto" style="--gc:var(--g-villefort)">Benedetto</a></li><li><a class="node" href="#c-haydee" data-c="haydee" style="--gc:var(--g-allies)">Haydée</a><span class="lk">her father Ali Pacha was betrayed by</span><a class="node" href="#c-fernand" data-c="fernand" style="--gc:var(--g-morcerf)">Fernand Mondego</a></li><li><a class="node" href="#c-noirtier" data-c="noirtier" style="--gc:var(--g-villefort)">Noirtier</a><span class="lk">killed the father of</span><a class="node" href="#c-franz" data-c="franz" style="--gc:var(--g-villefort)">Franz d&#39;Épinay</a></li></ul></div><div class="fbox betray"><h3>Who betrayed Dantès in 1815</h3><ul class="rels"><li><a class="node" href="#c-danglars" data-c="danglars" style="--gc:var(--g-danglars)">Danglars</a><span class="lk">wrote the letter</span><span class="arrow" aria-label="betrayed">→</span><a class="node" href="#c-dantes" data-c="dantes" style="--gc:var(--g-dantes)">Edmond Dantès</a></li><li><a class="node" href="#c-fernand" data-c="fernand" style="--gc:var(--g-morcerf)">Fernand Mondego</a><span class="lk">sent it</span><span class="arrow" aria-label="betrayed">→</span><a class="node" href="#c-dantes" data-c="dantes" style="--gc:var(--g-dantes)">Edmond Dantès</a></li><li><a class="node" href="#c-villefort" data-c="villefort" style="--gc:var(--g-villefort)">Gérard de Villefort</a><span class="lk">buried the case</span><span class="arrow" aria-label="betrayed">→</span><a class="node" href="#c-dantes" data-c="dantes" style="--gc:var(--g-dantes)">Edmond Dantès</a></li><li><a class="node" href="#c-caderousse" data-c="caderousse" style="--gc:var(--g-coward)">Gaspard Caderousse</a><span class="lk">kept silent</span><span class="arrow" aria-label="betrayed">→</span><a class="node" href="#c-dantes" data-c="dantes" style="--gc:var(--g-dantes)">Edmond Dantès</a></li></ul></div></div></div>
+<div id="r-family"><p class="key">A line down means parent to child. A dotted box is a secret child.</p><div class="fam"><div class="fbox" style="--gc:var(--g-morcerf)"><h3>Morcerf</h3><div class="tree"><div class="cpl"><a class="node" href="#c-fernand" data-c="fernand" style="--gc:var(--g-morcerf)">Fernand Mondego</a><span class="lk">cousins, then married</span><a class="node" href="#c-mercedes" data-c="mercedes" style="--gc:var(--g-morcerf)">Mercédès</a></div><div class="down" aria-hidden="true"></div><div class="kids"><a class="node" href="#c-albert" data-c="albert" style="--gc:var(--g-morcerf)">Albert de Morcerf</a></div></div></div><div class="fbox" style="--gc:var(--g-danglars)"><h3>Danglars</h3><div class="tree"><div class="cpl"><a class="node" href="#c-danglars" data-c="danglars" style="--gc:var(--g-danglars)">Danglars</a><span class="lk">married</span><a class="node" href="#c-mmedanglars" data-c="mmedanglars" style="--gc:var(--g-danglars)">Mme Danglars</a></div><div class="down" aria-hidden="true"></div><div class="kids"><a class="node" href="#c-eugenie" data-c="eugenie" style="--gc:var(--g-danglars)">Eugénie Danglars</a></div></div></div><div class="fbox" style="--gc:var(--g-villefort)"><h3>Villefort</h3><div class="tree"><a class="node" href="#c-noirtier" data-c="noirtier" style="--gc:var(--g-villefort)">Noirtier</a><div class="down" aria-hidden="true"></div><a class="node" href="#c-villefort" data-c="villefort" style="--gc:var(--g-villefort)">Gérard de Villefort</a><div class="branch"><div class="bl">First marriage</div><div class="down" aria-hidden="true"></div><div class="kids"><a class="node" href="#c-valentine" data-c="valentine" style="--gc:var(--g-villefort)">Valentine de Villefort</a></div></div><div class="branch"><div class="bl">Second marriage, with</div><a class="node" href="#c-heloise" data-c="heloise" style="--gc:var(--g-villefort)">Héloïse de Villefort</a><div class="down" aria-hidden="true"></div><div class="kids"><a class="node" href="#c-edouard" data-c="edouard" style="--gc:var(--g-villefort)">Édouard de Villefort</a></div></div><div class="branch"><div class="bl">Secret affair, before her marriage, with</div><a class="node" href="#c-mmedanglars" data-c="mmedanglars" style="--gc:var(--g-danglars)">Mme Danglars</a><div class="down" aria-hidden="true"></div><div class="kids"><a class="node secret" href="#c-benedetto" data-c="benedetto" style="--gc:var(--g-villefort)">Benedetto</a></div><div class="bl" style="margin-top:6px">buried at birth, saved by Bertuccio</div></div></div></div><div class="fbox" style="--gc:var(--g-allies)"><h3>Morrel</h3><div class="tree"><a class="node" href="#c-morrel" data-c="morrel" style="--gc:var(--g-allies)">M. Morrel</a><div class="down" aria-hidden="true"></div><div class="kids"><a class="node" href="#c-julie" data-c="julie" style="--gc:var(--g-allies)">Julie Morrel</a><a class="node" href="#c-maximilien" data-c="maximilien" style="--gc:var(--g-allies)">Maximilien Morrel</a></div></div></div><div class="fbox" style="--gc:var(--ink)"><h3>Engagements, planned and broken</h3><ul class="rels"><li><div class="pair"><a class="node" href="#c-dantes" data-c="dantes" style="--gc:var(--g-dantes)">Edmond Dantès</a><span class="lk">+</span><a class="node" href="#c-mercedes" data-c="mercedes" style="--gc:var(--g-morcerf)">Mercédès</a></div><div class="meta">Engaged in 1815<span class="st no">Broken by his arrest</span></div></li><li><div class="pair"><a class="node" href="#c-albert" data-c="albert" style="--gc:var(--g-morcerf)">Albert de Morcerf</a><span class="lk">+</span><a class="node" href="#c-eugenie" data-c="eugenie" style="--gc:var(--g-danglars)">Eugénie Danglars</a></div><div class="meta">Planned match<span class="st no">Dropped</span></div></li><li><div class="pair"><a class="node" href="#c-eugenie" data-c="eugenie" style="--gc:var(--g-danglars)">Eugénie Danglars</a><span class="lk">+</span><a class="node" href="#c-benedetto" data-c="benedetto" style="--gc:var(--g-villefort)">Benedetto</a></div><div class="meta">Marriage contract<span class="st no">Collapses (ch. 45)</span></div></li><li><div class="pair"><a class="node" href="#c-valentine" data-c="valentine" style="--gc:var(--g-villefort)">Valentine de Villefort</a><span class="lk">+</span><a class="node" href="#c-franz" data-c="franz" style="--gc:var(--g-villefort)">Franz d&#39;Épinay</a></div><div class="meta">Engaged<span class="st no">Broken (ch. 34)</span></div></li><li><div class="pair"><a class="node" href="#c-valentine" data-c="valentine" style="--gc:var(--g-villefort)">Valentine de Villefort</a><span class="lk">+</span><a class="node" href="#c-maximilien" data-c="maximilien" style="--gc:var(--g-allies)">Maximilien Morrel</a></div><div class="meta">Secret love<span class="st ok">Happens (ch. 53)</span></div></li></ul></div><div class="fbox" style="--gc:var(--ink)"><h3>Other links</h3><ul class="rels"><li><a class="node" href="#c-bertuccio" data-c="bertuccio" style="--gc:var(--g-allies)">Bertuccio</a><span class="lk">rescued and raised</span><a class="node" href="#c-benedetto" data-c="benedetto" style="--gc:var(--g-villefort)">Benedetto</a></li><li><a class="node" href="#c-caderousse" data-c="caderousse" style="--gc:var(--g-coward)">Gaspard Caderousse</a><span class="lk">fellow prisoners, then blackmail, then murder</span><a class="node" href="#c-benedetto" data-c="benedetto" style="--gc:var(--g-villefort)">Benedetto</a></li><li><a class="node" href="#c-haydee" data-c="haydee" style="--gc:var(--g-allies)">Haydée</a><span class="lk">her father Ali Pacha was betrayed by</span><a class="node" href="#c-fernand" data-c="fernand" style="--gc:var(--g-morcerf)">Fernand Mondego</a></li><li><a class="node" href="#c-noirtier" data-c="noirtier" style="--gc:var(--g-villefort)">Noirtier</a><span class="lk">killed the father of</span><a class="node" href="#c-franz" data-c="franz" style="--gc:var(--g-villefort)">Franz d&#39;Épinay</a></li></ul></div><div class="fbox betray"><h3>Who betrayed Dantès in 1815</h3><p class="mute" style="margin:0 0 4px;font-size:14px">All four turned against <a class="node" href="#c-dantes" data-c="dantes" style="--gc:var(--g-dantes)">Edmond Dantès</a></p><ul class="rels"><li><div class="pair"><a class="node" href="#c-danglars" data-c="danglars" style="--gc:var(--g-danglars)">Danglars</a><span class="lk">wrote the letter</span></div></li><li><div class="pair"><a class="node" href="#c-fernand" data-c="fernand" style="--gc:var(--g-morcerf)">Fernand Mondego</a><span class="lk">sent it</span></div></li><li><div class="pair"><a class="node" href="#c-villefort" data-c="villefort" style="--gc:var(--g-villefort)">Gérard de Villefort</a><span class="lk">buried the case</span></div></li><li><div class="pair"><a class="node" href="#c-caderousse" data-c="caderousse" style="--gc:var(--g-coward)">Gaspard Caderousse</a><span class="lk">kept silent</span></div></li></ul></div></div></div>
 </div></section>
 
 <section id="parts" class="tab"><div class="wrap">
@@ -271,10 +269,6 @@ code{font-size:14px;overflow-wrap:anywhere}
 </div></section>
 </main>
 
-<footer><div class="wrap">
-<p><span class="chk">check your copy</span> marks things that are true of Dumas's full novel but have not been checked against this abridged edition. If your book says otherwise, your book is right.</p>
-<p>Edition: Alexandre Dumas, <span class="fr">Le Comte de Monte-Cristo</span>, texte abrégé, Nathan, Carrés Classiques Collège &amp; Lycée, 2024, ISBN 978-209-503323-1. Summaries and part titles on this page are original; Dumas's novel is in the public domain.</p>
-</div></footer>
 
 <script id="core">
 /* =====================================================================
@@ -616,11 +610,11 @@ const R = {
       `</div></div>` +
       `<div class="fbox" style="${gv('allies')}"><h3>Morrel</h3><div class="tree">${node('morrel')}${down}<div class="kids">${node('julie')}${node('maximilien')}</div></div></div>` +
       `<div class="fbox" style="--gc:var(--ink)"><h3>Engagements, planned and broken</h3><ul class="rels">` +
-        L.engaged.map(e => `<li>${node(e[0])}<span class="lk">+</span>${node(e[1])}<span class="mute" style="font-size:14px">${esc(e[2])}:</span><span class="st ${e[4]}">${esc(e[3])}</span></li>`).join('') + `</ul></div>` +
+        L.engaged.map(e => `<li><div class="pair">${node(e[0])}<span class="lk">+</span>${node(e[1])}</div><div class="meta">${esc(e[2])}<span class="st ${e[4]}">${esc(e[3])}</span></div></li>`).join('') + `</ul></div>` +
       `<div class="fbox" style="--gc:var(--ink)"><h3>Other links</h3><ul class="rels">` +
         L.other.map(e => `<li>${node(e[0])}<span class="lk">${esc(e[2])}</span>${node(e[1])}</li>`).join('') + `</ul></div>` +
-      `<div class="fbox betray"><h3>Who betrayed Dantès in 1815</h3><ul class="rels">` +
-        L.betrayed.map(e => `<li>${node(e[0])}<span class="lk">${esc(e[1])}</span><span class="arrow" aria-label="betrayed">→</span>${node('dantes')}</li>`).join('') + `</ul></div>` +
+      `<div class="fbox betray"><h3>Who betrayed Dantès in 1815</h3><p class="mute" style="margin:0 0 4px;font-size:14px">All four turned against ${node('dantes')}</p><ul class="rels">` +
+        L.betrayed.map(e => `<li><div class="pair">${node(e[0])}<span class="lk">${esc(e[1])}</span></div></li>`).join('') + `</ul></div>` +
       `</div>`;
   },
   parts() {
